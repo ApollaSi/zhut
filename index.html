@@ -33,7 +33,7 @@
 <header>
   <p class="kicker">Игра «Жут» · визуальная концепция персонажей</p>
   <h1>Персонажи в дополненной реальности</h1>
-  <p class="lead">Героиня и два духа казахского фольклора из мира игры «Жут». Каждого можно повертеть прямо на странице или поставить в реальной комнате через камеру телефона, в настоящем росте.</p>
+  <p class="lead">Героиня и пять духов казахского фольклора из мира игры «Жут». Каждого можно повертеть прямо на странице или поставить в реальной комнате через камеру телефона, в настоящем росте.</p>
 </header>
 <section class="how">
   <strong>Как посмотреть в AR</strong>
@@ -51,8 +51,19 @@
     <div class="info">
       <h2>Сауле</h2>
       <p class="role">Героиня · персонаж игрока</p>
-      <p class="desc">Недоучившаяся ученица шамана-баксы. Упрямая и заботливая, боится собственного дара и носит за спиной кобыз умершего учителя.</p>
+      <p class="desc">Недоучившаяся ученица шамана-баксы, 17 лет. Упрямая и заботливая, слышит духов и боится собственного дара. Стёганый шапан, косы с шолпы, шапочка с перьями филина.</p>
       <p class="note">Рост в AR — около 1,5 м.</p>
+    </div>
+  </article>
+  <article id="albasty">
+    <model-viewer src="albasty.glb" ios-src="albasty.usdz" alt="Албасты, трёхмерная модель" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" camera-controls auto-rotate rotation-per-second="18deg" shadow-intensity="1" exposure="1.05" camera-orbit="20deg 80deg auto" touch-action="pan-y">
+      <button slot="ar-button" class="ar" style="position:absolute;left:16px;right:16px;bottom:16px;width:auto">Поставить в комнату</button>
+    </model-viewer>
+    <div class="info">
+      <h2>Албасты</h2>
+      <p class="role">Похитительница · первый противник</p>
+      <p class="desc">Когда-то мать из того же аула, потерявшая сына. Горе превратило её в духа-утопленницу: мокрые блёклые волосы закрывают лицо, в руках пустая колыбель-бесик.</p>
+      <p class="note">Рост в AR — около 1,8 м.</p>
     </div>
   </article>
   <article id="zheztyrnak">
@@ -61,9 +72,9 @@
     </model-viewer>
     <div class="info">
       <h2>Жезтырнак</h2>
-      <p class="role">Соблазнительница · ложная помощница</p>
-      <p class="desc">Красивая, холодная и вежливая. Притворяется помощницей и указывает ложный путь. Свадебный убор саукеле и медные когти.</p>
-      <p class="note">Рост в AR — около 2 м.</p>
+      <p class="role">Обманщица · ложная помощница</p>
+      <p class="desc">Похищенная невеста, получившая вечную красоту в обмен на службу. Вежливая и холодная, указывает ложный путь. Свадебный убор саукеле, медный нос и медные когти.</p>
+      <p class="note">Рост в AR — около 2,15 м.</p>
     </div>
   </article>
   <article id="tepegoz">
@@ -72,12 +83,34 @@
     </model-viewer>
     <div class="info">
       <h2>Тепегоз</h2>
-      <p class="role">Страж порога · мини-босс</p>
-      <p class="desc">Одноглазый великан, охраняющий перевал. Огромный и вечно голодный, в пастушьей овчине, с посохом из целого дерева и кольцом матери-пери.</p>
+      <p class="role">Страж перевала · мини-босс</p>
+      <p class="desc">Одноглазый великан из Книги Коркута. Огромный и вечно голодный, в пастушьей овчине, с посохом из целого дерева и кольцом пери на пальце.</p>
       <p class="note">Рост в AR — около 2,8 м: отойдите подальше.</p>
     </div>
   </article>
+  <article id="shaitan">
+    <model-viewer src="shaitan.glb" ios-src="shaitan.usdz" alt="Шайтан, трёхмерная модель" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" camera-controls auto-rotate rotation-per-second="18deg" shadow-intensity="1" exposure="1.05" camera-orbit="20deg 80deg auto" touch-action="pan-y">
+      <button slot="ar-button" class="ar" style="position:absolute;left:16px;right:16px;bottom:16px;width:auto">Поставить в комнату</button>
+    </model-viewer>
+    <div class="info">
+      <h2>Шайтан</h2>
+      <p class="role">Торговец сделками · трикстер</p>
+      <p class="desc">Учтивый купец-саудагер, предлагающий «короткий путь» за плату. Чёрно-фиолетовый шапан с золотом, огонёк над ладонью, вместо ступней стелется дым.</p>
+      <p class="note">Рост в AR — около 2 м.</p>
+    </div>
+  </article>
+  <article id="zhalmauyz">
+    <model-viewer src="zhalmauyz.glb" ios-src="zhalmauyz.usdz" alt="Жалмауыз кемпир, трёхмерная модель" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" camera-controls auto-rotate rotation-per-second="18deg" shadow-intensity="1" exposure="1.05" camera-orbit="20deg 80deg auto" touch-action="pan-y">
+      <button slot="ar-button" class="ar" style="position:absolute;left:16px;right:16px;bottom:16px;width:auto">Поставить в комнату</button>
+    </model-viewer>
+    <div class="info">
+      <h2>Жалмауыз кемпир</h2>
+      <p class="role">Хозяйка вечной ночи · финальный босс</p>
+      <p class="desc">Древняя сила степи, которая каждый голодный год забирает ребёнка по договору. Семь голов: главная — злая старуха, шесть малых спят на длинных шеях.</p>
+      <p class="note">Рост в AR — около 2,3 м.</p>
+    </div>
+  </article>
 </main>
-<footer>Дипломный проект «Жут». Модели и текстуры выполнены в Blender.</footer>
+<footer>Дипломный проект «Жут». Модели построены нейросетью Meshy по авторским объёмным развёрткам персонажей и доработаны в Blender.</footer>
 </body>
 </html>
