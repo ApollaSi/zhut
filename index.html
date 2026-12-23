@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Жут — персонажи в дополненной реальности</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+  :root{--bg:#17181a;--card:#202226;--line:#33363c;--text:#ece6dc;--muted:#a39b8e;--accent:#d9a441}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  header{max-width:1100px;margin:0 auto;padding:48px 20px 24px}
+  .kicker{color:var(--accent);letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin:0 0 10px}
+  h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 14px;font-weight:700}
+  .lead{color:var(--muted);max-width:640px;margin:0}
+  .how{max-width:1100px;margin:0 auto;padding:0 20px 8px;color:var(--muted);font-size:15px}
+  .how ol{margin:8px 0 0;padding-left:20px}
+  main{max-width:1100px;margin:0 auto;padding:16px 20px 56px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  article{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:16px}
+  article:target{border-color:var(--accent)}
+  model-viewer{width:100%;height:440px;background:radial-gradient(circle at 50% 35%,#2c2f35,#1b1c1f 70%);--poster-color:transparent}
+  .info{padding:16px 18px 20px}
+  h2{margin:0 0 2px;font-size:22px}
+  .role{color:var(--accent);font-size:14px;margin:0 0 8px}
+  .desc{color:var(--muted);font-size:14.5px;margin:0 0 14px}
+  .ar{display:inline-block;width:100%;text-align:center;background:var(--accent);color:#1a1712;font-weight:600;border:0;border-radius:10px;padding:12px 14px;font-size:16px;cursor:pointer;text-decoration:none}
+  .ar[hidden]{display:none}
+  .note{font-size:13px;color:var(--muted);margin:10px 0 0}
+  footer{max-width:1100px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <p class="kicker">Игра «Жут» · визуальная концепция персонажей</p>
+  <h1>Персонажи в дополненной реальности</h1>
+  <p class="lead">Героиня и два духа казахского фольклора из мира игры «Жут». Каждого можно повертеть прямо на странице или поставить в реальной комнате через камеру телефона, в настоящем росте.</p>
+</header>
+<section class="how">
+  <strong>Как посмотреть в AR</strong>
+  <ol>
+    <li>Откройте страницу на iPhone или Android.</li>
+    <li>Нажмите «Поставить в комнату» под персонажем.</li>
+    <li>Наведите камеру на пол и обойдите персонажа вокруг.</li>
+  </ol>
+</section>
+<main>
+  <article id="saule">
+    <model-viewer src="saule.glb" ios-src="saule.usdz" alt="Сауле, трёхмерная модель" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" camera-controls auto-rotate rotation-per-second="18deg" shadow-intensity="1" exposure="1.05" camera-orbit="20deg 80deg auto" touch-action="pan-y">
+      <button slot="ar-button" class="ar" style="position:absolute;left:16px;right:16px;bottom:16px;width:auto">Поставить в комнату</button>
+    </model-viewer>
+    <div class="info">
+      <h2>Сауле</h2>
+      <p class="role">Героиня · персонаж игрока</p>
+      <p class="desc">Недоучившаяся ученица шамана-баксы. Упрямая и заботливая, боится собственного дара и носит за спиной кобыз умершего учителя.</p>
+      <p class="note">Рост в AR — около 1,5 м.</p>
+    </div>
+  </article>
+  <article id="zheztyrnak">
+    <model-viewer src="zheztyrnak.glb" ios-src="zheztyrnak.usdz" alt="Жезтырнак, трёхмерная модель" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" camera-controls auto-rotate rotation-per-second="18deg" shadow-intensity="1" exposure="1.05" camera-orbit="20deg 80deg auto" touch-action="pan-y">
+      <button slot="ar-button" class="ar" style="position:absolute;left:16px;right:16px;bottom:16px;width:auto">Поставить в комнату</button>
+    </model-viewer>
+    <div class="info">
+      <h2>Жезтырнак</h2>
+      <p class="role">Соблазнительница · ложная помощница</p>
+      <p class="desc">Красивая, холодная и вежливая. Притворяется помощницей и указывает ложный путь. Свадебный убор саукеле и медные когти.</p>
+      <p class="note">Рост в AR — около 2 м.</p>
+    </div>
+  </article>
+  <article id="tepegoz">
+    <model-viewer src="tepegoz.glb" ios-src="tepegoz.usdz" alt="Тепегоз, трёхмерная модель" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" camera-controls auto-rotate rotation-per-second="18deg" shadow-intensity="1" exposure="1.05" camera-orbit="20deg 80deg auto" touch-action="pan-y">
+      <button slot="ar-button" class="ar" style="position:absolute;left:16px;right:16px;bottom:16px;width:auto">Поставить в комнату</button>
+    </model-viewer>
+    <div class="info">
+      <h2>Тепегоз</h2>
+      <p class="role">Страж порога · мини-босс</p>
+      <p class="desc">Одноглазый великан, охраняющий перевал. Огромный и вечно голодный, в пастушьей овчине, с посохом из целого дерева и кольцом матери-пери.</p>
+      <p class="note">Рост в AR — около 2,8 м: отойдите подальше.</p>
+    </div>
+  </article>
+</main>
+<footer>Дипломный проект «Жут». Модели и текстуры выполнены в Blender.</footer>
+</body>
+</html>
