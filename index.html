@@ -26,6 +26,10 @@
   .ar{display:inline-block;width:100%;text-align:center;background:var(--accent);color:#1a1712;font-weight:600;border:0;border-radius:10px;padding:12px 14px;font-size:16px;cursor:pointer;text-decoration:none}
   .ar[hidden]{display:none}
   .note{font-size:13px;color:var(--muted);margin:10px 0 0}
+  .noar{margin:0 0 14px;padding:12px 14px;border:1px solid var(--accent);border-radius:10px;font-size:14.5px}
+  .noar[hidden]{display:none}
+  .noar p{margin:0 0 10px}
+  .copy{background:transparent;color:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:10px 14px;min-height:44px;font:inherit;font-weight:600;cursor:pointer}
   footer{max-width:1100px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:13px}
 </style>
 </head>
@@ -38,7 +42,7 @@
 <section class="how">
   <strong>Как посмотреть в AR</strong>
   <ol>
-    <li>Откройте страницу на iPhone или Android.</li>
+    <li>Откройте страницу в Safari на iPhone или в Chrome на Android. Во встроенном браузере мессенджера кнопки может не быть.</li>
     <li>Нажмите «Поставить в комнату» под персонажем.</li>
     <li>Наведите камеру на пол и обойдите персонажа вокруг.</li>
   </ol>
@@ -112,5 +116,31 @@
   </article>
 </main>
 <footer>Дипломный проект «Жут». Модели построены нейросетью Meshy по авторским объёмным развёрткам персонажей и доработаны в Blender.</footer>
+<script>
+// Если браузер не умеет AR, model-viewer прячет кнопку. Показываем вместо неё подсказку.
+(function(){
+  var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var android=/android/i.test(navigator.userAgent);
+  var text=ios?'Кнопки «Поставить в комнату» нет, потому что этот браузер не поддерживает AR. Скопируйте ссылку и откройте её в Safari.'
+    :android?'Кнопки «Поставить в комнату» нет: браузер или телефон не поддерживает AR. Попробуйте открыть ссылку в Chrome.'
+    :'Поставить персонажа в комнату можно с телефона: откройте эту страницу в Safari на iPhone или в Chrome на Android.';
+  document.querySelectorAll('article').forEach(function(a){
+    var mv=a.querySelector('model-viewer'),box=document.createElement('div');
+    box.className='noar';box.hidden=true;
+    var p=document.createElement('p');p.textContent=text;
+    var b=document.createElement('button');b.type='button';b.className='copy';b.textContent='Скопировать ссылку';
+    b.addEventListener('click',function(){
+      var url=location.href.split('#')[0]+'#'+a.id;
+      function shown(){b.textContent='Ссылка скопирована';setTimeout(function(){b.textContent='Скопировать ссылку'},2500)}
+      function manual(){window.prompt('Скопируйте ссылку:',url)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(shown,manual)}else{manual()}
+    });
+    box.append(p,b);a.querySelector('.info').prepend(box);
+    function check(){box.hidden=mv.canActivateAR===true}
+    customElements.whenDefined('model-viewer').then(function(){setTimeout(check,2500)});
+    mv.addEventListener('load',function(){setTimeout(check,300)});
+  });
+})();
+</script>
 </body>
 </html>
